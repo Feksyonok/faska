@@ -1,6 +1,6 @@
 # Фаска
 
-Фаска — расширение Chrome для заданий Moodle и H5P. Оно предлагает ответы через Gemini или DeepSeek и работает в боковой панели.
+Фаска — расширение Chrome для заданий Moodle и H5P. В версии 1.1.5 добавлена предварительная поддержка Blackboard Learn, ИОС РТА и веб-кабинета «1С:Электронное обучение». Оно предлагает ответы через Gemini или DeepSeek и работает в боковой панели.
 
 - Ручной режим показывает подсказки рядом с ответами.
 - Автоматический режим заполняет поддерживаемые задания.
@@ -15,5 +15,4 @@
 2. Откройте `chrome://extensions`, включите режим разработчика и нажмите «Загрузить распакованное расширение».
 3. Выберите папку, содержащую `manifest.json`.
 
-[Что изменилось в версии 1.1.0](https://github.com/Feksyonok/faska/blob/main/CHANGELOG.md) · [Политика конфиденциальности](https://feksyonok.github.io/faska-privacy/) · [Поддержка в Discord](https://discord.com/users/569374949735792640)
-
+[Что изменилось в версии 1.1.5](https://github.com/Feksyonok/faska/blob/main/CHANGELOG.md) · [Политика конфиденциальности](https://feksyonok.github.io/faska-privacy/) · [Поддержка в Discord](https://discord.com/users/569374949735792640) · [Сообщить о проблеме на GitHub](https://github.com/Feksyonok/faska/issues)
