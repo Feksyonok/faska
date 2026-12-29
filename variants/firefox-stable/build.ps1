@@ -1,5 +1,5 @@
 param(
-    [string]$Output = "../../release/1.1.7/Faska-Firefox-1.1.7.zip"
+    [string]$Output = "../../build/Faska-Firefox-dev.zip"
 )
 
 $ErrorActionPreference = "Stop"
@@ -18,6 +18,7 @@ try {
     $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
     $manifest.PSObject.Properties.Remove("minimum_chrome_version")
     $manifest.PSObject.Properties.Remove("side_panel")
+    $manifest.permissions = @($manifest.permissions | Where-Object { $_ -ne "sidePanel" })
     $manifest.background = @{ scripts = @("background.js") }
     $manifest | Add-Member -MemberType NoteProperty -Name sidebar_action -Value @{
         default_title = "Фаска"
@@ -34,6 +35,7 @@ try {
     $accessCall = 'chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" }).then(() =>'
     if (-not $panel.Contains($accessCall)) { throw "Не найден вызов setAccessLevel в sidepanel.js" }
     $panel.Replace($accessCall, 'Promise.resolve().then(() =>') | Set-Content -LiteralPath $panelPath -Encoding utf8
+    New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
     Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $destination -Force
     Write-Output $destination
 }

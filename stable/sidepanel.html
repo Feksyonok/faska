@@ -103,6 +103,15 @@
 
 
 
+    <section class="preflight" aria-labelledby="preflight-title">
+        <div class="row">
+            <h2 id="preflight-title">Проверка готовности</h2>
+            <button class="link" id="preflight-check" type="button">Проверить</button>
+        </div>
+        <p class="data-note">Проверка ключа отправляет короткий запрос выбранному сервису и расходует лимит API.</p>
+        <ul id="preflight-results" aria-live="polite"></ul>
+    </section>
+
     <button class="link" id="undo-fill" type="button" hidden>Отменить заполнение</button>
     <section id="question-report" hidden aria-label="Распознанные вопросы">
         <h2>Вопросы на странице</h2>

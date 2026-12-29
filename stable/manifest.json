@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Faska",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "description": "Подсветка и заполнение ответов в заданиях Moodle и H5P с помощью Gemini, DeepSeek, OpenAI или Claude.",
   "icons": {
     "16": "assets/icon16.png",

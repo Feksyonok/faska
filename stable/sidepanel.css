@@ -181,6 +181,15 @@ main, #test-view, #ask-view { display: flex; flex: 1; flex-direction: column; mi
 .icon-button:hover { color: var(--ink); border-color: var(--quiet); }
 .icon-button svg, #start svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .guide, #question-report { margin-top: 10px; overflow-wrap: anywhere; }
+.preflight { margin: 0 0 12px; padding: 10px; border: 1px solid var(--edge); border-radius: 6px; background: #000; overflow-wrap: anywhere; }
+.preflight .row { align-items: center; justify-content: space-between; }
+.preflight h2 { font-size: 13px; }
+.preflight .data-note { margin-top: 5px; }
+#preflight-check { flex: none; }
+#preflight-results { margin: 8px 0 0; padding-left: 1.4em; color: var(--quiet); font-size: 12px; }
+#preflight-results:empty { display: none; }
+#preflight-results li { margin-top: 4px; }
+#preflight-results .is-ready { color: var(--ink); }
 .guide ol { padding-left: 1.5em; }
 .guide h2, #question-report h2 { font-size: 14px; }
 #question-list { max-height: 32vh; overflow-y: auto; padding-left: 1.6em; }

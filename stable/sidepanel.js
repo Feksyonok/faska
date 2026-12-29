@@ -811,6 +811,75 @@ const platformList = document.getElementById("platform-list");
 const platformSelect = document.getElementById("platform-select");
 let platformContext = null;
 let detection = 0;
+const preflightButton = document.getElementById("preflight-check");
+const preflightResults = document.getElementById("preflight-results");
+let preflightGeneration = 0;
+
+function addPreflightResult(label, detail, ready = false) {
+    const item = document.createElement("li");
+    item.textContent = `${label}: ${detail}`;
+    item.classList.toggle("is-ready", ready);
+    preflightResults.append(item);
+}
+
+function resetPreflight() {
+    preflightGeneration++;
+    preflightResults.replaceChildren();
+    preflightButton.disabled = false;
+    preflightButton.textContent = "Проверить";
+}
+
+async function checkReadiness() {
+    const current = ++preflightGeneration;
+    const provider = selectedProvider();
+    const key = keyInput.value.trim();
+    preflightButton.disabled = true;
+    preflightButton.textContent = "Проверяю…";
+    preflightResults.replaceChildren();
+    addPreflightResult("Сервис", providerNames[provider], true);
+
+    const [tab] = await chrome.tabs.query({currentWindow: true, active: true}).catch(() => []);
+    if (current !== preflightGeneration) return;
+    const platform = platformContext?.selected;
+    const validPage = tab?.id === platformContext?.tabId && platformNames[platform] &&
+        /^https?:\/\//.test(tab.url ?? "") && new URL(tab.url).origin === platformContext.origin;
+    if (!validPage) {
+        addPreflightResult("Страница", "подтверди платформу на открытой вкладке");
+    } else {
+        addPreflightResult("Платформа", platformNames[platform], true);
+        try {
+            const {questions} = await collectPage(tab.id, platform);
+            if (current !== preflightGeneration) return;
+            const count = new Set(questions.map(item => `${item.frameId}/${item.index}`)).size;
+            addPreflightResult("Вопросы", `найдено ${count}`, true);
+        } catch (error) {
+            if (current !== preflightGeneration) return;
+            addPreflightResult("Вопросы", error.message || "не удалось проверить страницу");
+        }
+    }
+
+    if (key) {
+        try {
+            const result = await checkProviderKey(provider, key, chooseModel([]), false);
+            if (current !== preflightGeneration) return;
+            addPreflightResult("API-ключ", result, true);
+        } catch (error) {
+            if (current !== preflightGeneration) return;
+            addPreflightResult("API-ключ", error.message || "проверка не прошла");
+        }
+    } else {
+        addPreflightResult("API-ключ", "введи ключ выбранного сервиса");
+    }
+    if (current !== preflightGeneration) return;
+    addPreflightResult("Поля", "причины пропусков появятся в списке вопросов после запуска");
+    preflightButton.disabled = false;
+    preflightButton.textContent = "Проверить снова";
+}
+
+preflightButton.addEventListener("click", checkReadiness);
+for (const input of [...providers, keyInput, autoModel, ...modelInputs]) {
+    input.addEventListener(input === keyInput ? "input" : "change", resetPreflight);
+}
 
 function showPlatformList() {
     if (!platformContext) return;
@@ -851,6 +920,7 @@ function openPlatformGate(title, controls) {
 document.getElementById("gate-manual").onclick = showPlatformList;
 
 async function detectPlatform() {
+    resetPreflight();
     const generation = ++detection;
     platformContext = null;
     platformList.hidden = platformConfirm.hidden = true;
@@ -889,6 +959,7 @@ async function detectPlatform() {
 
 function confirmPlatform(name) {
     if (!platformContext || !platformNames[name]) return;
+    resetPreflight();
     platformContext.selected = name;
     chrome.storage.local.set({[platformContext.key]:name});
     showSelection(name);
