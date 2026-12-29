@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Фаска</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<div class="intro" aria-hidden="true">
+    <span class="intro-mark"><span class="intro-slash"></span></span>
+    <span class="intro-copy"><strong>Фаска</strong><small>Срежь углы</small></span>
+</div>
+<div class="starfield" aria-hidden="true"><i></i><i></i></div>
+<header class="header">
+    <img class="logo" src="assets/logo.svg" width="44" height="44" alt="Фаска">
+    <div>
+        <h1 class="title" id="greeting">Привет, сова!</h1>
+        <p class="subtitle" id="status" role="status">Фаска уже готова!</p>
+    </div>
+    <details class="more"><summary aria-label="Платформа и поддержка" title="Платформа и поддержка">···</summary><div class="more-body">    <section class="platform-choice" aria-label="Выбор платформы">
+        <span id="platform-status" role="status">Определяю платформу…</span>
+        <button type="button" class="link" id="platform-change" hidden>Изменить</button>
+    </section><a href="https://discord.com/users/569374949735792640" target="_blank" rel="noopener noreferrer">Поддержка в Discord ↗</a></div></details>
+</header>
+
+<main>
+    <div class="view-tabs" role="tablist" aria-label="Режим работы">
+        <button id="test-tab" class="view-tab" type="button" role="tab" aria-selected="true" aria-controls="test-view">Тесты</button>
+        <button id="ask-tab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="ask-view">Вопрос по экрану</button>
+    </div>
+    <div id="test-view" role="tabpanel" aria-labelledby="test-tab">
+    <label class="auto">
+        <input class="toggle" id="auto-mode" type="checkbox" role="switch">
+        Режим авто-ответов
+    </label>
+    <section class="accuracy">
+        <div class="row">
+            <label class="label" for="accuracy">Процент правильности</label>
+            <output class="value" id="accuracy-value" for="accuracy">100%</output>
+        </div>
+        <input class="slider" id="accuracy" type="range" min="0" max="100" value="100" aria-describedby="accuracy-note">
+        <p class="accuracy-note" id="accuracy-note">Нейросети могут ошибаться даже при 100% правильности.</p>
+    </section>
+
+
+
+    <section class="provider">
+        <span class="label" id="provider-label">ИИ-сервис</span>
+        <div class="segments" role="radiogroup" aria-labelledby="provider-label">
+            <label class="segment"><input type="radio" name="provider" value="gemini" checked><span>Gemini</span></label>
+            <label class="segment"><input type="radio" name="provider" value="deepseek"><span>DeepSeek</span></label>
+            <label class="segment"><input type="radio" name="provider" value="openai"><span>ChatGPT</span></label>
+            <label class="segment"><input type="radio" name="provider" value="anthropic"><span>Claude</span></label>
+        </div>
+    </section>
+
+    <section class="model" id="gemini-model">
+        <div class="row">
+            <span class="label" id="model-label">Модель</span>
+
+        </div>
+        <div class="segments" role="radiogroup" aria-labelledby="model-label">
+            <label class="segment"><input type="radio" name="model" id="auto-model" value="auto" checked><span>Авто</span></label>
+            <label class="segment" title="Gemini 3.5 Flash-Lite">
+                <input type="radio" name="model" value="fast"><span>Быстрая</span>
+            </label>
+            <label class="segment" title="Gemini 3.6 Flash">
+                <input type="radio" name="model" value="medium"><span>Средняя</span>
+            </label>
+            <label class="segment" title="Gemini 3.8 Flash">
+                <input type="radio" name="model" value="smart"><span>Умная</span>
+            </label>
+        </div>
+    </section>
+
+    <section class="key">
+        <div class="row">
+            <label class="label" for="api-key" id="key-label">Ключ Gemini</label>
+            <button class="link" id="instruction" type="button" aria-expanded="false" aria-controls="key-guide">где его взять?</button>
+        </div>
+        <div class="field">
+            <input class="input" id="api-key" type="password" placeholder="API-ключ Gemini"
+                   autocomplete="off" spellcheck="false">
+            <button class="icon-button" id="test-check-key" type="button" aria-label="Проверить ключ" title="Проверить ключ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="16" r="4"/><path d="m10 13 9-9 2 2-2 2 1.5 1.5-2.5 2.5-2-2"/></svg></button>
+            <button class="icon-button" id="refresh-key" type="button" aria-label="Стереть ключ" title="Стереть ключ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M5 10a8 8 0 1 1 1 8"/></svg></button>
+        </div>
+        <p id="test-key-result" class="data-note" role="status"></p>
+        <div class="guide" id="key-guide" hidden>
+            <h2>Как получить ключ Gemini</h2>
+            <ol>
+                <li>Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a> и войди в аккаунт Google.</li>
+                <li>Если ключ уже есть в списке, скопируй его и переходи к шагу 4.</li>
+                <li>Нажми <b>Create API key</b>. Укажи имя, например Faska, выбери проект или создай новый. Подтверди создание ключа и скопируй его.</li>
+                <li>Вернись на вкладку с заданием и вставь ключ в поле выше. Фаска сохранит его в этом браузере.</li>
+            </ol>
+            <p>Никому не отправляй ключ. Кнопка справа от поля удаляет его только из браузера.</p>
+        </div>
+        <div class="guide" id="deepseek-guide" hidden>
+            <p>Создай ключ в <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek Platform ↗</a> и вставь его в поле выше.</p>
+        </div>
+    </section>
+
+
+
+    <button class="link" id="undo-fill" type="button" hidden>Отменить заполнение</button>
+    <section id="question-report" hidden aria-label="Распознанные вопросы">
+        <h2>Вопросы на странице</h2>
+        <p id="question-counts" role="status"></p>
+        <p id="review-note" hidden>Для части вопросов использован первоначальный ответ: перепроверка не дала подходящего результата.</p>
+        <ol id="question-list"></ol>
+        <p id="question-reason" role="status"></p>
+    </section>
+    <button class="button" id="start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></svg><span class="button-text">Запустить</span></button>
+    </div>
+    <section id="ask-view" role="tabpanel" aria-labelledby="ask-tab" hidden>
+        <div class="segments" role="radiogroup" aria-label="ИИ-сервис для вопроса по экрану">
+            <label class="segment"><input type="radio" name="ask-provider" value="gemini" checked><span>Gemini</span></label>
+            <label class="segment"><input type="radio" name="ask-provider" value="deepseek"><span>DeepSeek</span></label>
+            <label class="segment"><input type="radio" name="ask-provider" value="openai"><span>ChatGPT</span></label>
+            <label class="segment"><input type="radio" name="ask-provider" value="anthropic"><span>Claude</span></label>
+        </div>
+        <label class="label" id="ask-key-label" for="ask-key">Ключ Gemini</label>
+        <input class="input" id="ask-key" type="password" placeholder="API-ключ Gemini" autocomplete="off" spellcheck="false">
+        <button class="link" id="ask-check-key" title="Проверка на тестовой картинке. Расходует API-кредиты." type="button">Проверить ключ</button>
+        <p id="ask-key-result" class="data-note" role="status"></p>
+        <label class="label" for="ask-question">Что спросить?</label>
+        <textarea id="ask-question" placeholder="Напиши вопрос о том, что видно на странице"></textarea>
+        <button class="button" id="ask-start" type="button">Спросить Gemini</button>
+        <p class="data-note" id="ask-data-note">Снимок отправляется в Gemini для ответа и повторно для проверки.</p>
+        <p id="ask-answer" role="status" aria-live="polite"></p>
+    </section>
+</main>
+<dialog id="platform-gate" aria-labelledby="gate-title">
+    <button type="button" id="gate-close" aria-label="Закрыть выбор платформы" title="Закрыть">×</button>
+    <h2 id="gate-title">Откройте страницу учебной платформы</h2>
+    <div id="gate-options" hidden>
+        <p>Извините, мы пока не распознали эту платформу.</p>
+        <button type="button" class="link" id="gate-manual">Выбрать вручную</button>
+        <a href="https://discord.com/users/569374949735792640" target="_blank" rel="noopener noreferrer">Оставить заявку на добавление</a>
+    </div>
+    <div id="platform-confirm" hidden>
+        <button type="button" class="link" id="platform-yes">Да</button>
+        <button type="button" class="link" id="platform-no">Нет, выбрать другую</button>
+    </div>
+    <div id="platform-list" hidden>
+        <div id="platform-select" role="group" aria-labelledby="gate-title"></div>
+        <a class="link" href="https://discord.com/users/569374949735792640" target="_blank" rel="noopener noreferrer">Нет вашей платформы? Оставить заявку в Discord ↗</a>
+    </div>
+</dialog>
+<script src="gemini.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

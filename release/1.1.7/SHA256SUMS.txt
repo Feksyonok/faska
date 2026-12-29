@@ -1,0 +1,2 @@
+b22f4bbb73af943bae6e9b5ec173eaec8e21d4894937e764e60dd4516c39a120  Faska-Chromium-1.1.7.zip
+2ae3380372af575e9cfabc9cee98f12fc2a27513ccd8d70e7b5ea077b9aacdb1  Faska-Firefox-1.1.7.zip

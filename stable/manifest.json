@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Faska",
+  "version": "1.1.7",
+  "description": "Подсветка и заполнение ответов в заданиях Moodle и H5P с помощью Gemini, DeepSeek, OpenAI или Claude.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png"
+    }
+  },
+  "permissions": [
+    "sidePanel",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "minimum_chrome_version": "114",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "platforms/moodle.js",
+        "platforms/form-questions.js",
+        "platforms/blackboard.js",
+        "platforms/ios.js",
+        "platforms/one-c.js",
+        "content.js"
+      ],
+      "css": [
+        "hints.css"
+      ],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/Montserrat.ttf"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

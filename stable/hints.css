@@ -1,0 +1,22 @@
+@font-face { font-family: "Faska Montserrat"; src: url("chrome-extension://__MSG_@@extension_id__/assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+[data-faska-highlight]::after {
+    content: "✓";
+    display: inline;
+    margin-left: 0.3em;
+    color: #555;
+    font: 600 14px/1 "Faska Montserrat", sans-serif;
+}
+
+span[data-faska-hint] {
+    display: inline;
+    margin-left: 0.3em;
+    color: #555;
+    font: 600 14px/1.3 "Faska Montserrat", sans-serif;
+    pointer-events: none;
+}
+
+span[data-faska-hint]::before {
+    content: "✓ " attr(data-faska-hint);
+}
+
+[data-faska-located] { outline: 3px solid #9d9d9d !important; outline-offset: 3px; }
